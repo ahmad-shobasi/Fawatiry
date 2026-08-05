@@ -25,7 +25,7 @@ model PurchaseBill {
   commodity    String
   amount      Float
   description String?
-  Date        String
+  date        String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -39,7 +39,7 @@ model SalesBill {
   commodity    String
   amount      Float
   description String?
-  Date        String
+  date        String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
