@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, ParseIntPipe } from '@nestjs/common';
 import { PurchaseBillsService } from './purchase-bills.service';
 import { CreatePurchaseBillDto } from './dto/create-purchase-bill.dto';
 import { UpdatePurchaseBillDto } from './dto/update-purchase-bill.dto';
@@ -16,22 +16,22 @@ export class PurchaseBillsController {
   }
 
   @Get()
-  async findAll() {
-    return await this.purchaseBillsService.findAll();
+  async findAll(@CurrentUser('id') userId: number) {
+    return await this.purchaseBillsService.findAll(userId);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.purchaseBillsService.findOne(+id);
+  findOne(@CurrentUser('id') userId: number, @Param('id', ParseIntPipe) id: number) {
+    return this.purchaseBillsService.findOne(userId, id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePurchaseBillDto: UpdatePurchaseBillDto) {
-    return this.purchaseBillsService.update(+id, updatePurchaseBillDto);
+  update(@CurrentUser('id') userId: number, @Param('id', ParseIntPipe) id: number, @Body() updatePurchaseBillDto: UpdatePurchaseBillDto) {
+    return this.purchaseBillsService.update(userId, id, updatePurchaseBillDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.purchaseBillsService.remove(+id);
+  remove(@CurrentUser('id') userId: number, @Param('id', ParseIntPipe) id: number) {
+    return this.purchaseBillsService.remove(userId, id);
   }
 }
