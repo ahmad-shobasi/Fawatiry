@@ -20,6 +20,11 @@ export class PurchaseBillsController {
     return await this.purchaseBillsService.findAll(userId);
   }
 
+  @Get('total-amount')
+  async getTotalAmount(@CurrentUser('id') userId: number) {
+    return await this.purchaseBillsService.getTotalAmount(userId);
+  }
+
   @Get(':id')
   findOne(@CurrentUser('id') userId: number, @Param('id', ParseIntPipe) id: number) {
     return this.purchaseBillsService.findOne(userId, id);

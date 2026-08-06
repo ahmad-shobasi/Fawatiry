@@ -46,6 +46,19 @@ export class PurchaseBillsService {
     });
   }
 
+  async getTotalAmount(userId: number): Promise<{ totalAmount: number }> {
+    const result = await this.prisma.purchaseBill.aggregate({
+      where: {
+        userId,
+      },
+      _sum: {
+        amount: true,
+      },
+    });
+
+    return { totalAmount: result._sum.amount || 0 };
+  }
+
   async findOne(userId: number, id: number): Promise<PurchaseBillsResponseDto> {
     const p_bill = await this.prisma.purchaseBill.findFirst({
       where: {
